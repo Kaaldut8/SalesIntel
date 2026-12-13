@@ -54,7 +54,7 @@ def run_research(name, demo=True):
         warnings = list(state['warnings'])
         website = ''
         try:
-            data = public_data(treg.search(f"{name} official website company products recent news"))
+            data = public_data(treg.search(f"{name} official website homepage"))
             rows.append({'id':len(rows)+1,'source':'Treg web search','data':data})
             candidate = ask('Return only the official company HTTPS homepage URL from the search evidence, or NONE if ambiguous.', {'company':name,'search':data}).strip()
             # Only scrape a URL whose host appears in the actual search result.
